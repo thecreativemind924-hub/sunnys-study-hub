@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Sunny's Study Hub</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#eef4ff;--muted:#9aabc4;--line:#26364d;--blue:#6ea8ff;--mint:#62d6b2;--yellow:#ffd477;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101c30 60%,#13243a);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px max(18px,calc((100vw - 1120px)/2));background:linear-gradient(115deg,#172c50,#173a55);border-bottom:1px solid #35506e}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-size:12px;letter-spacing:2px;color:#b9d6ff;font-weight:800}.hero h1{font-size:clamp(26px,5vw,42px);margin:8px 0 2px}.hero p{color:#d0e2fb;margin:0}.datepill{border:1px solid #7190b8;border-radius:30px;padding:8px 12px;color:#e5efff;font-size:12px}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 50px}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.nav button{white-space:nowrap}.btn,.nav button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650;cursor:pointer}.btn.primary,.nav button.active{background:#2d65b5;border-color:#4988df}.btn.good{background:#145b4b;border-color:#247d66}.btn.danger{color:#ffc4c4}.btn.small{padding:6px 9px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.kicker{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:800}.metric{font-size:30px;font-weight:800;margin:4px 0}.muted{color:var(--muted)}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.progress{height:9px;background:#26364b;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#5a9cff,#62d6b2);border-radius:20px}.subject{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}.subjectline{display:grid;grid-template-columns:100px 1fr 35px;align-items:center;gap:8px;font-size:13px}
+input,select,textarea{width:100%;background:#0d1726;border:1px solid #33445e;color:var(--text);padding:10px 11px;border-radius:10px;font:inherit;min-width:0}textarea{min-height:70px;resize:vertical}label{font-size:12px;color:var(--muted);display:block;margin:8px 0 5px}.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #26364d}.task:last-child{border:0}.task input{width:18px;height:18px;margin-top:3px;accent-color:#62d6b2}.task.done .tasktext{text-decoration:line-through;color:#8494aa}.tasktext{flex:1}.tag{font-size:11px;color:#b8d6ff;background:#203a5b;padding:3px 7px;border-radius:20px}.empty{color:var(--muted);padding:12px 0;font-size:13px}.hidden{display:none!important}.section{display:none}.section.active{display:block}.quote{font-size:18px;font-weight:650;color:#e0edff}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}.checkrow{display:flex;gap:8px;align-items:center}.checkrow input{width:auto}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}
+@media(max-width:760px){.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.formrow{grid-template-columns:1fr}.datepill{display:none}.card{padding:14px}.subjectline{grid-template-columns:85px 1fr 30px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="hero"><div class="brand">PERSONAL LEARNING DASHBOARD</div><h1>Sunny's Study Hub <span aria-hidden="true">✦</span></h1><p>Dream. Study. Achieve. — CBSE Board Preparation</p></div><div class="datepill" id="today"></div></div></header>
+<main>
+<div class="nav" id="nav">
+<button class="active" data-tab="home">Overview</button><button data-tab="targets">Daily Targets</button><button data-tab="timetable">Time Table</button><button data-tab="progress">Progress</button><button data-tab="marks">Marks</button><button data-tab="planner">Study Planner</button>
+</div>
+<section class="section active" id="home">
+<div class="grid">
+<div class="card span-3"><div class="kicker">Today's targets</div><div class="metric" id="homeTasks">0/0</div><div class="muted">Tasks completed</div></div>
+<div class="card span-3"><div class="kicker">Overall progress</div><div class="metric" id="homeProgress">0%</div><div class="muted">Across all subjects</div></div>
+<div class="card span-3"><div class="kicker">Study streak</div><div class="metric" id="streak">0 days</div><div class="muted">Days with completed targets</div></div>
+<div class="card span-3"><div class="kicker">Average marks</div><div class="metric" id="homeMarks">—</div><div class="muted">From saved tests</div></div>
+<div class="card span-7"><div class="row"><h2>Today's focus</h2><button class="btn small" onclick="showTab('targets')">Manage targets</button></div><div id="homeTaskList" class="stack"></div></div>
+<div class="card span-5"><h2>Subject progress</h2><div id="homeSubjects" class="stack"></div></div>
+<div class="card span-12"><div class="row"><h2>Motivation corner</h2><span class="tag">One day at a time</span></div><p class="quote" id="quote">Small progress every day adds up to big results.</p><p class="muted">Focus on consistency, understand your mistakes, and keep moving forward.</p></div>
+</div>
+</section>
+<section class="section" id="targets">
+<div class="grid"><div class="card span-5"><h2>Add a daily target</h2><form id="taskForm"><label>What will you study?</label><input id="taskName" placeholder="e.g. Revise Electricity numericals" required><div class="formrow"><div><label>Subject</label><select id="taskSubject"></select></div><div><label>Time / duration</label><input id="taskTime" placeholder="e.g. 45 min"></div></div><label>Priority</label><select id="taskPriority"><option>High</option><option selected>Normal</option><option>Low</option></select><p><button class="btn primary" type="submit">＋ Add target</button></p></form></div><div class="card span-7"><div class="row"><h2>Daily checklist</h2><input type="date" id="targetDate" style="max-width:155px"></div><div id="taskList"></div><div class="row"><span class="muted" id="taskSummary">0 completed</span><button class="btn small danger" id="clearDone">Clear completed</button></div></div></div>
+</section>
+<section class="section" id="timetable">
+<div class="grid"><div class="card span-5"><h2>Add timetable slot</h2><form id="slotForm"><label>Activity / topic</label><input id="slotName" placeholder="e.g. Maths practice" required><div class="formrow"><div><label>Start time</label><input id="slotStart" type="time" required></div><div><label>End time</label><input id="slotEnd" type="time" required></div></div><label>Day</label><select id="slotDay"><option>Every day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select><p><button class="btn primary" type="submit">＋ Add slot</button></p></form></div><div class="card span-7"><h2>Your timetable</h2><div id="slotList"></div></div></div>
+</section>
+<section class="section" id="progress">
+<div class="grid"><div class="card span-5"><h2>Update subject progress</h2><form id="progressForm"><label>Subject</label><select id="progressSubject"></select><label>Progress percentage</label><input type="number" id="progressValue" min="0" max="100" value="0" required><label>What remains / notes</label><textarea id="progressNote" placeholder="Chapters to revise, weak areas..."></textarea><p><button class="btn primary" type="submit">Save progress</button></p></form></div><div class="card span-7"><h2>Progress by subject</h2><div id="progressList" class="stack"></div></div><div class="card span-12"><h2>How to use progress</h2><p class="muted">Update a subject after completing chapters, practice, and revision. This percentage is your own estimate—not an automatic judgement of exam readiness.</p></div></div>
+</section>
+<section class="section" id="marks">
+<div class="grid"><div class="card span-5"><h2>Record a test / paper</h2><form id="markForm"><label>Test name</label><input id="markName" placeholder="e.g. Science Sample Paper 1" required><div class="formrow"><div><label>Subject</label><select id="markSubject"></select></div><div><label>Marks obtained</label><input id="markGot" type="number" min="0" step="0.5" required></div></div><label>Total marks</label><input id="markTotal" type="number" min="1" value="80" required><label>Date</label><input id="markDate" type="date" required><p><button class="btn primary" type="submit">＋ Save marks</button></p></form></div><div class="card span-7"><h2>Marks history</h2><div id="marksList"></div></div></div>
+</section>
+<section class="section" id="planner">
+<div class="grid"><div class="card span-5"><h2>Add a study-plan item</h2><form id="planForm"><label>Chapter / topic</label><input id="planTopic" placeholder="e.g. Trigonometry" required><label>Subject</label><select id="planSubject"></select><label>Status</label><select id="planStatus"><option>Not started</option><option>In progress</option><option>Completed</option><option>Needs revision</option></select><label>Target date</label><input id="planDate" type="date"><label>Notes / weak points</label><textarea id="planNote" placeholder="What should you practise or revise?"></textarea><p><button class="btn primary" type="submit">＋ Add to planner</button></p></form></div><div class="card span-7"><h2>Chapter-wise study planner</h2><div id="planList"></div></div></div>
+</section>
+<div class="foot">Your entries are saved in this browser on this device. Export a backup regularly.</div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn small" id="exportBtn">Export backup</button><label class="btn small" style="margin:0;cursor:pointer">Import backup<input type="file" id="importFile" accept="application/json" hidden></label></div>
+</main>
+<script>
+const subjects=['Mathematics Standard','Science','Social Science','English','Sanskrit'];
+const key='sunnysStudyHub_v1';
+let data=JSON.parse(localStorage.getItem(key)||'null')||{tasks:[],slots:[],progress:subjects.map(s=>({subject:s,value:0,note:''})),marks:[],plans:[],doneDates:[]};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function opts(){return subjects.map(s=>`<option>${s}</option>`).join('')}
+['taskSubject','progressSubject','markSubject','planSubject'].forEach(id=>$(id).innerHTML=opts());
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('targetDate').value=today();$('markDate').value=today();
+function showTab(tab){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderTasks(){let d=$('targetDate').value||today(),arr=data.tasks.filter(t=>t.date===d);$('taskList').innerHTML=arr.length?arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="tasktext"><b>${safe(t.name)}</b><div class="muted">${safe(t.subject)} · ${safe(t.time||'No time set')} · ${safe(t.priority)}</div></div><button class="btn small danger" onclick="deleteTask('${t.id}')">Delete</button></div>`).join(''):'<div class="empty">No targets for this date yet. Add one to get started.</div>';$('taskSummary').textContent=`${arr.filter(t=>t.done).length} of ${arr.length} completed`;$('homeTasks').textContent=`${arr.filter(t=>t.done).length}/${arr.length}`;$('homeTaskList').innerHTML=arr.length?arr.slice(0,5).map(t=>`<div class="row"><span>${t.done?'✓':'○'} ${safe(t.name)}</span><span class="tag">${safe(t.subject)}</span></div>`).join(''):'<div class="empty">Add your first target for today.</div>'}
+function toggleTask(id,v){let t=data.tasks.find(x=>x.id===id);if(t)t.done=v;let d=$('targetDate').value||today();if(data.tasks.some(x=>x.date===d&&x.done)&&!data.doneDates.includes(d))data.doneDates.push(d);save()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+$('taskForm').onsubmit=e=>{e.preventDefault();data.tasks.push({id:crypto.randomUUID(),date:$('targetDate').value||today(),name:$('taskName').value,subject:$('taskSubject').value,time:$('taskTime').value,priority:$('taskPriority').value,done:false});e.target.reset();save()};
+$('targetDate').onchange=render;
+$('clearDone').onclick=()=>{let d=$('targetDate').value;data.tasks=data.tasks.filter(t=>!(t.date===d&&t.done));save()};
+function renderSlots(){let a=[...data.slots].sort((x,y)=>x.start.localeCompare(y.start));$('slotList').innerHTML=a.length?a.map(s=>`<div class="task"><div class="tasktext"><b>${safe(s.start)}–${safe(s.end)} · ${safe(s.name)}</b><div class="muted">${safe(s.day)}</div></div><button class="btn small danger" onclick="deleteSlot('${s.id}')">Delete</button></div>`).join(''):'<div class="empty">Your timetable is empty. Add your regular study slots.</div>'}
+function deleteSlot(id){data.slots=data.slots.filter(x=>x.id!==id);save()}
+$('slotForm').onsubmit=e=>{e.preventDefault();data.slots.push({id:crypto.randomUUID(),name:$('slotName').value,start:$('slotStart').value,end:$('slotEnd').value,day:$('slotDay').value});e.target.reset();save()};
+function renderProgress(){let total=Math.round(data.progress.reduce((a,p)=>a+p.value,0)/subjects.length);$('homeProgress').textContent=total+'%';$('progressList').innerHTML=data.progress.map(p=>`<div><div class="row"><b>${safe(p.subject)}</b><b>${p.value}%</b></div><div class="progress"><span style="width:${p.value}%"></span></div><div class="muted">${safe(p.note||'No notes added')}</div></div>`).join('');$('homeSubjects').innerHTML=data.progress.map(p=>`<div><div class="subjectline"><span>${safe(p.subject.replace(' Standard',''))}</span><div class="progress"><span style="width:${p.value}%"></span></div><b>${p.value}%</b></div></div>`).join('')}
+$('progressForm').onsubmit=e=>{e.preventDefault();let p=data.progress.find(x=>x.subject===$('progressSubject').value);p.value=Math.max(0,Math.min(100,Number($('progressValue').value)));p.note=$('progressNote').value;save()};
+$('progressSubject').onchange=()=>{let p=data.progress.find(x=>x.subject===$('progressSubject').value);$('progressValue').value=p.value;$('progressNote').value=p.note};
+function renderMarks(){let a=data.marks;$('marksList').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>Test</th><th>Subject</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${a.map(m=>`<tr><td>${safe(m.name)}<div class="muted">${safe(m.date)}</div></td><td>${safe(m.subject)}</td><td>${m.got}/${m.total}</td><td>${(m.got/m.total*100).toFixed(1)}%</td><td><button class="btn small danger" onclick="deleteMark('${m.id}')">×</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Your test scores will appear here.</div>';let avg=a.length?a.reduce((s,m)=>s+m.got/m.total*100,0)/a.length:null;$('homeMarks').textContent=avg===null?'—':avg.toFixed(1)+'%'}
+function deleteMark(id){data.marks=data.marks.filter(x=>x.id!==id);save()}
+$('markForm').onsubmit=e=>{e.preventDefault();let got=Number($('markGot').value),total=Number($('markTotal').value);if(got>total){alert('Marks obtained cannot be greater than total marks.');return}data.marks.push({id:crypto.randomUUID(),name:$('markName').value,subject:$('markSubject').value,got,total,date:$('markDate').value});e.target.reset();$('markDate').value=today();$('markTotal').value=80;save()};
+function renderPlans(){$('planList').innerHTML=data.plans.length?data.plans.map(p=>`<div class="task"><div class="tasktext"><b>${safe(p.topic)}</b> <span class="tag">${safe(p.status)}</span><div class="muted">${safe(p.subject)}${p.date?' · Target: '+safe(p.date):''}</div>${p.note?`<div class="muted">${safe(p.note)}</div>`:''}<label>Status</label><select onchange="updatePlan('${p.id}',this.value)">${['Not started','In progress','Completed','Needs revision'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></div><button class="btn small danger" onclick="deletePlan('${p.id}')">Delete</button></div>`).join(''):'<div class="empty">Add chapters and topics you want to complete.</div>'}
+function updatePlan(id,v){let p=data.plans.find(x=>x.id===id);if(p)p.status=v;save()}
+function deletePlan(id){data.plans=data.plans.filter(x=>x.id!==id);save()}
+$('planForm').onsubmit=e=>{e.preventDefault();data.plans.push({id:crypto.randomUUID(),topic:$('planTopic').value,subject:$('planSubject').value,status:$('planStatus').value,date:$('planDate').value,note:$('planNote').value});e.target.reset();save()};
+function renderStreak(){let n=0,d=new Date();while(data.doneDates.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}$('streak').textContent=n+' days'}
+function render(){renderTasks();renderSlots();renderProgress();renderMarks();renderPlans();renderStreak()}
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sunnys-study-hub-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.tasks||!d.progress||!d.marks)throw Error();data=d;save();alert('Backup imported successfully.')}catch{alert('This backup file is not valid.')}e.target.value=''};
+const quotes=['Small progress every day adds up to big results.','Consistency beats last-minute pressure.','Every mistake you review makes your next attempt stronger.','Focus on today. Your future is built one study session at a time.'];
+$('quote').textContent=quotes[new Date().getDate()%quotes.length];
+render();
+</script>
+</body></html>
